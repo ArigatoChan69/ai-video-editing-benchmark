@@ -1,0 +1,31 @@
+{
+  "name": "ai-video-editing-benchmark",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "media:import": "python3 scripts/media.py import",
+    "media:validate": "python3 scripts/media.py validate",
+    "preview": "vite preview --host 127.0.0.1",
+    "package:local": "python3 scripts/package.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.96.0",
+    "playwright": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "type": "module"
+}

@@ -1,0 +1,9 @@
+# Comparison protocol
+
+Use the same documentary and brief where possible. Ask each agent to identify standalone stories, preserve Malay narration, reframe for portrait presentation and provide timed captions, motion design, mixed audio and clean variants. Record differences in tools, prompts, cut lengths, available compute, intervention and time. The archived run identifies Codex. Its precise editing model and wall-clock production time were not recorded in the studio reports.
+
+The source lasted 01:21:08.50. Codex used React, TypeScript, Remotion, Python, OpenCV and FFmpeg on four CPU cores with 7.8 GiB RAM. The original production used a full automated scan, sampled visual review and audio checks of selected material. It retained the mixed soundtrack. The ten continuous narration passages include two short illustrative picture inserts. Clean files retain original in-picture text and editorial headlines.
+
+FFprobe supplies container and stream metadata. SHA-256 identifies byte duplicates. The production reports measured −14 LUFS and peaks of −1.7 to −1.4 dBTP. Use full-resolution originals for judging fine detail. All browser previews use the same Lanczos scale, 720 × 1280, H.264 CRF 20, AAC 160 kbps, fast-start and inherited frame rate.
+
+Pairing follows verified edit decisions. Elapsed alignment is a viewing convenience. Synchronized playback stops at the shorter edit. Frame stepping is time-based and subject to browser seeking precision. A blind pass randomizes screen position, hides labels and stores one active review in localStorage. Recognizable styles or text may reveal authorship. Rate both edits from 1 to 10 on the eight dimensions, choose a preference, reveal the identities and export before resetting. Scores describe only the current reviewer. No aggregation, tracking, model ranking or inference about audience behavior is provided.

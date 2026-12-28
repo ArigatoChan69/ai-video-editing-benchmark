@@ -1,0 +1,194 @@
+[
+  {
+    "ids": [
+      "codex-01-pelarian-carlos-ghosn",
+      "codex-01-pelarian-carlos-ghosn-alt"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 36.033333
+  },
+  {
+    "ids": [
+      "codex-01-pelarian-carlos-ghosn",
+      "codex-01-pelarian-carlos-ghosn-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 36.033333
+  },
+  {
+    "ids": [
+      "codex-01-pelarian-carlos-ghosn-alt",
+      "codex-01-pelarian-carlos-ghosn-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 36.033333
+  },
+  {
+    "ids": [
+      "codex-02-masalah-8050",
+      "codex-02-masalah-8050-alt"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 23.366667
+  },
+  {
+    "ids": [
+      "codex-02-masalah-8050",
+      "codex-02-masalah-8050-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 23.366667
+  },
+  {
+    "ids": [
+      "codex-02-masalah-8050-alt",
+      "codex-02-masalah-8050-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 23.366667
+  },
+  {
+    "ids": [
+      "codex-03-deep-web-harian",
+      "codex-03-deep-web-harian-alt"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 16.483333
+  },
+  {
+    "ids": [
+      "codex-03-deep-web-harian",
+      "codex-03-deep-web-harian-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 16.483333
+  },
+  {
+    "ids": [
+      "codex-03-deep-web-harian-alt",
+      "codex-03-deep-web-harian-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 16.483333
+  },
+  {
+    "ids": [
+      "codex-04-takut-pulang-awal",
+      "codex-04-takut-pulang-awal-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 16.833333
+  },
+  {
+    "ids": [
+      "codex-05-jerat-kerja-kemboja",
+      "codex-05-jerat-kerja-kemboja-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 23.05
+  },
+  {
+    "ids": [
+      "codex-06-potret-korea-utara",
+      "codex-06-potret-korea-utara-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 20.316667
+  },
+  {
+    "ids": [
+      "codex-07-counterstrike-jepun",
+      "codex-07-counterstrike-jepun-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 20.683333
+  },
+  {
+    "ids": [
+      "codex-08-internet-dan-bekalan",
+      "codex-08-internet-dan-bekalan-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 26.833333
+  },
+  {
+    "ids": [
+      "codex-09-aurora-mexico",
+      "codex-09-aurora-mexico-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 23.95
+  },
+  {
+    "ids": [
+      "codex-10-krisis-makanan",
+      "codex-10-krisis-makanan-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 18.116667
+  }
+]

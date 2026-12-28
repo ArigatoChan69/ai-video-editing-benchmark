@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340">
+<defs><pattern id="ticks" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M1 0v9" stroke="#8d959f" stroke-opacity=".5"/></pattern></defs>
+<rect width="1280" height="340" rx="18" fill="#09090b"/>
+<g font-family="Inter,Arial,sans-serif"><text x="68" y="72" font-family="monospace" letter-spacing="4" font-size="16" fill="#79edce">PRIVATE SCREENING   /   VOL. 01</text>
+<text x="64" y="174" font-weight="700" font-size="76" letter-spacing="-4" fill="#fafafa">AI Video Benchmark</text>
+<text x="68" y="230" font-size="24" fill="#acacb5">Two AI agents. One creative challenge.</text></g>
+<g fill="#79edce" transform="translate(918 40) scale(6)"><path d="M1 9l8-5v32l-8-5z" opacity=".4"/><path d="M13 4l8 5v22l-8 5z" opacity=".75"/><path d="M25 10l14 10-14 10z"/></g>
+<rect x="68" y="280" width="1144" height="16" fill="url(#ticks)"/><path d="M850 265v44" stroke="#79edce" stroke-width="3"/></svg>
