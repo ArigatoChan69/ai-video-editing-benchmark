@@ -1,0 +1,60 @@
+1
+00:00:00,118 --> 00:00:01,738
+Hampir semua
+pengguna internet
+
+2
+00:00:01,738 --> 00:00:02,698
+menggunakan
+deep web
+
+3
+00:00:02,698 --> 00:00:03,458
+setiap hari,
+
+4
+00:00:03,458 --> 00:00:05,098
+seperti untuk
+mengakses e-mel,
+
+5
+00:00:05,098 --> 00:00:05,938
+media sosial
+
+6
+00:00:05,938 --> 00:00:07,538
+atau akaun bank.
+
+7
+00:00:07,538 --> 00:00:08,818
+Deep web
+boleh diakses
+
+8
+00:00:08,818 --> 00:00:09,538
+dengan pelayar
+
+9
+00:00:09,538 --> 00:00:10,978
+ataupun
+browser biasa,
+
+10
+00:00:10,978 --> 00:00:12,818
+tetapi ianya
+lebih privasi
+
+11
+00:00:12,818 --> 00:00:13,938
+dan memerlukan
+pengguna
+
+12
+00:00:13,938 --> 00:00:15,298
+memasukkan
+nama pengguna
+
+13
+00:00:15,298 --> 00:00:16,453
+serta password.
+

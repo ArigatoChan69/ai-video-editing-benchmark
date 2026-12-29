@@ -7,7 +7,7 @@ const videos = JSON.parse(readFileSync("data/videos.json"));
 const localVideos = videos.filter((v) =>
   existsSync("public/media/" + v.id + "/preview.mp4"),
 );
-assert(localVideos.length > 0, "No local preview videos found to test");
+assert(localVideos.length === videos.length, "No local preview videos found to test");
 
 const proc = spawn("python3", ["scripts/serve.py", "--quiet"], {
   env: { ...process.env, PORT: "4288" },
@@ -87,13 +87,14 @@ try {
   await snap("methodology-dashboard");
 
   await route("downloads");
-  for (const v of localVideos) {
-    const res = await fetch(base + "media/" + v.id + "/" + v.id + ".mp4", {
-      method: "HEAD",
-    });
-    assert(res.ok, v.id);
+  const links=await page.locator(".line a").evaluateAll(els=>els.map(a=>a.href))
+  for(const v of videos){
+    const tag=v.agent==="Codex"?"v1.0.0":"v1.1.0"
+    assert(links.some(url=>url.endsWith("/releases/download/"+tag+"/"+v.id+".mp4")),v.id)
+    for(const f of ["poster.webp","preview.mp4",...(v.captions?["captions.vtt","captions.srt"]:[]),...(v.cover?["cover.png"]:[])]){
+      assert((await fetch(base+"media/"+v.id+"/"+f,{method:"HEAD"})).ok,v.id+"/"+f)
+    }
   }
-
   for (const v of localVideos) {
     await route("watch/" + v.id);
     await page.waitForFunction((id) => {
@@ -122,8 +123,9 @@ try {
   // Side-by-side comparison (two locally playable Gemini variants + cross-agent default)
   await route("compare");
   await snap("comparison");
-  const pairIds = [localVideos[0].id, localVideos[1].id];
+  const pairIds = JSON.parse(readFileSync("data/comparisons.json")).find(p=>p.ids[0].startsWith("codex")&&p.ids[1].startsWith("gemini")).ids;
   await route("compare/" + pairIds.join("/"));
+  await page.getByLabel("Sync mode").selectOption("source");
   await page.getByLabel("Play both").click();
   await page.waitForFunction(() =>
     [...document.querySelectorAll("video")].every((el) => el.currentTime > 0.35),

@@ -1,0 +1,63 @@
+1
+00:00:00,123 --> 00:00:00,803
+Ramai pekerja
+
+2
+00:00:00,803 --> 00:00:01,883
+enggan pulang awal
+
+3
+00:00:01,883 --> 00:00:02,963
+kerana bimbang dilihat
+
+4
+00:00:02,963 --> 00:00:04,123
+sebagai tidak
+committed
+
+5
+00:00:04,123 --> 00:00:05,503
+terhadap syarikat.
+
+6
+00:00:05,503 --> 00:00:07,043
+Oleh itu, sejak
+hari pertama
+
+7
+00:00:07,043 --> 00:00:08,243
+menyertai syarikat,
+
+8
+00:00:08,243 --> 00:00:09,443
+mereka sedar bahawa
+
+9
+00:00:09,443 --> 00:00:10,483
+pengorbanan peribadi
+
+10
+00:00:10,483 --> 00:00:11,203
+dianggap sebagai
+
+11
+00:00:11,203 --> 00:00:12,323
+satu keperluan.
+
+12
+00:00:12,323 --> 00:00:13,083
+Malah ada yang
+
+13
+00:00:13,083 --> 00:00:14,283
+tidak mengambil cuti
+
+14
+00:00:14,283 --> 00:00:15,523
+kerana takut
+menyusahkan
+
+15
+00:00:15,523 --> 00:00:16,803
+rakan sekerja.
+

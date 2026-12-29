@@ -34,7 +34,6 @@ import {
   time,
   kind,
   repo,
-  isPages,
   releaseBase,
   play,
   type Film,
@@ -153,9 +152,9 @@ function Hover({ v, hero = false }: { v: Film; hero?: boolean }) {
 }
 function Home() {
   const picks = [
-    finals.find((v) => v.agent === "Gemini" && v.number === 1),
+    finals.find((v) => v.agent === "Codex" && v.number === 9),
     finals.find((v) => v.agent === "Gemini" && v.number === 2),
-    finals.find((v) => v.agent === "Gemini" && v.number === 3),
+    finals.find((v) => v.agent === "Codex" && v.number === 1),
   ].filter((v): v is Film => !!v);
   return (
     <>
@@ -249,7 +248,7 @@ function Gallery() {
     )
     .sort((a, b) =>
       sort === "Collection"
-        ? (a.agent === "Gemini" ? 0 : 1) - (b.agent === "Gemini" ? 0 : 1) ||
+        ? 
           ["final", "alt", "clean"].indexOf(a.kind) -
             ["final", "alt", "clean"].indexOf(b.kind) ||
           a.number - b.number
@@ -423,7 +422,7 @@ function Player({ v }: { v: Film }) {
         </video>
         {error && (
           <p role="alert">
-            Preview unavailable. Import media locally or try the original.
+            Preview unavailable. Reload the page or try the original.
           </p>
         )}
       </div>
@@ -455,12 +454,12 @@ function Player({ v }: { v: Film }) {
                 await navigator.clipboard.writeText(location.href);
                 C(true);
               } catch {
-                prompt("Local link", location.href);
+                prompt("Share link", location.href);
               }
             }}
           >
             {copied ? <Check /> : <Copy />}
-            {copied ? "Copied" : "Copy local link"}
+            {copied ? "Copied" : "Copy link"}
           </button>
           {document.pictureInPictureEnabled && (
             <button
@@ -495,29 +494,17 @@ function Player({ v }: { v: Film }) {
 function Downloads() {
   return (
     <section className="wrap block">
-      <div className="eyebrow">LOCAL LIBRARY</div>
+      <div className="eyebrow">FULL RESOLUTION</div>
       <h2>Downloads</h2>
       <p>
         Original exports ·{" "}
         {(films.reduce((n, v) => n + v.bytes, 0) / 1e6).toFixed(1)} MB total
       </p>
       <div className="actions">
-        <a
-          className="btn"
-          download
-          href={isPages ? releaseBase + "SHA256SUMS" : base + "media/SHA256SUMS"}
-        >
-          SHA-256 checksums
-        </a>
-        <a
-          className="btn"
-          download
-          href={
-            isPages ? releaseBase + "subtitles.zip" : base + "media/subtitles.zip"
-          }
-        >
-          All subtitles
-        </a>
+        {agents.map(agent => <div className="actions" key={agent}>
+          <a className="btn" href={releaseBase(agent)+"SHA256SUMS"}>{agent} checksums</a>
+          <a className="btn" href={releaseBase(agent)+(agent==="Codex"?"codex-subtitles.zip":"subtitles.zip")}>{agent} subtitles</a>
+        </div>)}
       </div>
       {films.map((v) => (
         <div className="line" key={v.id}>

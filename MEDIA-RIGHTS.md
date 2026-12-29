@@ -1,7 +1,5 @@
-# Private media policy
+# Media scope
 
-The source is [80 Minit Rahsia Gelap Dunia by APHD](https://www.youtube.com/watch?v=gx3YOl0n2TU). The owner of this workspace has confirmed that public redistribution permission is unavailable.
+The source is [80 Minit Rahsia Gelap Dunia by APHD](https://www.youtube.com/watch?v=gx3YOl0n2TU). The project owner confirmed permission to publish the 23 Codex edits with their embedded audio, graphics, subtitles and supporting images. The Gemini collection is maintained separately in release v1.1.0. Rights remain with the respective rightsholders. No general license for further redistribution is granted here.
 
-Keep all exports, source material, screenshots, reference files, captions, covers, audio, thumbnails, generated previews and the complete site on local storage only. Do not upload them to GitHub, including private releases, issue attachments or Actions artifacts. Do not enable Pages, public tunnels or external hosting. A private repository alone does not guarantee private web hosting.
-
-Only code, original brand artwork, documentation, descriptive metadata and checksums are versioned. Third-party works remain with their rightsholders. No media license or permission to redistribute is granted here.
+Publish previews and web assets only through the catalog. Store finished originals as release assets. Exclude raw footage, reference material, local archives, credentials and unrelated files. Confirm permission before contributing any additional media.

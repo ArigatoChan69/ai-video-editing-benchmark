@@ -14,7 +14,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
-import { films, file, original, isPages, isHosted, kind, mb, num, time, play, type Film } from "./lib";
+import { films, file, original, kind, mb, num, time, play, type Film } from "./lib";
 import pairs from "../data/comparisons.json";
 
 const categories = [
@@ -62,7 +62,7 @@ const crossPairs = (pairs as Pair[]).filter((p) => {
 const playablePairs = (pairs as Pair[]).filter((p) => {
   const a = films.find((f) => f.id === p.ids[0]);
   const b = films.find((f) => f.id === p.ids[1]);
-  return a && b && a.agent === "Gemini" && b.agent === "Gemini" && a.kind === "final";
+  return a && b && a.agent === b.agent && a.kind === "final";
 });
 
 function exportFile(r: Rating, csv: boolean) {
@@ -99,7 +99,7 @@ export default function Compare({
       r &&
       r.ids.every((id) => {
         const f = films.find((v) => v.id === id);
-        return f && isHosted(f);
+        return !!f;
       });
     if (r && !valid) {
       try {
@@ -125,12 +125,6 @@ export default function Compare({
       );
       return [initial.id, otherAgent?.id || ""];
     }
-    if (isPages) {
-      return [
-        "gemini-01-rakyat-malaysia-hamba-scammer-kemboja",
-        "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-alt",
-      ];
-    }
     if (crossPairs.length) return [...crossPairs[0].ids];
     const first = films[0];
     return [
@@ -151,8 +145,7 @@ export default function Compare({
   const root = useRef<HTMLDivElement>(null),
     refs = useRef<(HTMLVideoElement | null)[]>([]);
   const vs = ids.map((id) => films.find((v) => v.id === id)),
-    ready = vs.every(Boolean),
-    bothHosted = vs.every((v) => !!v && isHosted(v));
+    ready = vs.every(Boolean);
   const pair = (pairs as Pair[]).find((p) =>
     ids.every((id) => p.ids.includes(id)),
   );
@@ -281,7 +274,7 @@ export default function Compare({
               {copied ? "Copied" : "Copy link"}
             </button>
           )}
-          {ready && bothHosted && !review && (
+          {ready && !review && (
             <button onClick={start}>
               <EyeOff />
               Blind review
@@ -305,26 +298,13 @@ export default function Compare({
             }}
           >
             <option value="">Jump to comparison pair…</option>
-            {isPages && (
-              <optgroup label="Playable now on GitHub Pages (Gemini A/B & Clean)">
-                {playablePairs.slice(0, 8).map((p) => {
-                  const a = films.find((f) => f.id === p.ids[0])!;
-                  const b = films.find((f) => f.id === p.ids[1])!;
-                  return (
-                    <option key={p.ids.join("|")} value={p.ids.join("|")}>
-                      [Playable] {num(a)} · {a.title} ({kind(a)} vs {kind(b)})
-                    </option>
-                  );
-                })}
-              </optgroup>
-            )}
-            <optgroup
-              label={
-                isPages
-                  ? "Codex vs Gemini pairs (Codex videos require local import)"
-                  : "Matched Codex vs Gemini pairs"
-              }
-            >
+            <optgroup label="Opening and caption variants">
+              {playablePairs.map(p => {
+                const [a,b] = p.ids.map(id=>films.find(v=>v.id===id)!);
+                return <option key={p.ids.join("|")} value={p.ids.join("|")}>{a.agent} · {num(a)} · {a.title} ({kind(a)} vs {kind(b)})</option>
+              })}
+            </optgroup>
+            <optgroup label="Matched Codex vs Gemini pairs">
               {crossPairs.map((p) => (
                 <option key={p.ids.join("|")} value={p.ids.join("|")}>
                   [{p.match === "Same source segment" ? "Cat A · Source sync" : "Cat B · Same topic"}]{" "}
@@ -427,7 +407,7 @@ export default function Compare({
             ) : !blind ? (
               <p>{v && describe(v)}</p>
             ) : null}
-            {v && isHosted(v) ? (
+            {v ? (
               <>
                 <video
                   key={v.id}
@@ -442,7 +422,7 @@ export default function Compare({
                     Err(
                       "Preview unavailable for " +
                         (blind ? "Editor " + (i ? "B" : "A") : v.agent) +
-                        ". Import that agent's local media to play.",
+                        ". Try reloading or downloading the original.",
                     )
                   }
                   onLoadedMetadata={(e) => {
@@ -452,7 +432,7 @@ export default function Compare({
                   }}
                   onClick={() => {
                     const el = refs.current[i]!;
-                    if (mode !== "independent" && ready && bothHosted) {
+                    if (mode !== "independent" && ready) {
                       el.paused ? both() : pause();
                     } else el.paused ? play(el) : el.pause();
                   }}
@@ -466,7 +446,7 @@ export default function Compare({
                     </small>
                   </p>
                 )}
-                {(!ready || !bothHosted || mode === "independent") && (
+                {(!ready || mode === "independent") && (
                   <div className="actions">
                     <button
                       onClick={() => {
@@ -496,16 +476,6 @@ export default function Compare({
                   </div>
                 )}
               </>
-            ) : v ? (
-              <div className="pending">
-                <span className="mint">●</span>
-                <h3>{v.agent} video not hosted yet</h3>
-                <p>
-                  {v.agent} media files haven’t been uploaded to GitHub Pages
-                  yet. Pick any <strong>Google Gemini</strong> video above to
-                  play live, or run locally with your imported {v.agent} folder.
-                </p>
-              </div>
             ) : (
               <div className="pending">
                 <span className="violet">✧</span>

@@ -1,7 +1,5 @@
-# Local production workflow
+# Web delivery
 
-1. Discover only the finished files named by the studio edit list. Check SHA-256 and probe original streams. The raw master, temporary renders and references stay outside the project.
-2. Copy authorized originals into ignored local storage. Build a WebP still from each edit, a matching preview and optional WebVTT sidecar. Retain originals for downloads and preserve SRT timing.
-3. Validate the local files with npm run media:validate. Build with npm run build and run npm test using Chromium. Screenshots remain under the ignored public/screenshots directory. The test uses loopback port 4288.
-4. With the local files present run python3 scripts/serve.py. The range-capable server binds 127.0.0.1 and blocks directory listings. Share links work on this machine only while the server runs at the same address.
-5. Version reviewed code and descriptive metadata only. The private repository has no Pages workflow, no public deployment and no media assets.
+The manifest links 23 Codex and 23 Gemini edits. Each Pages directory contains a web preview, poster and applicable captions and cover. Both collections keep original MP4 files in GitHub Releases. Local development uses those same download links.
+
+Run npm ci, npm run build and npm test. The tests use a loopback server and Chromium. The Pages workflow checks every web asset against the manifest on a fresh checkout before deploying main. Never publish a local build directory containing imported originals or private files.

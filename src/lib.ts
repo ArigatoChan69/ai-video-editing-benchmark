@@ -7,16 +7,11 @@ export const films: Film[] = rows;
 export const base = import.meta.env.BASE_URL;
 export const repo =
   "https://github.com/ArigatoChan69/ai-video-editing-benchmark";
-export const isPages =
-  typeof location !== "undefined" && location.hostname.endsWith("github.io");
-export const isHosted = (v: Film) => !isPages || v.agent === "Gemini";
-export const releaseBase = repo + "/releases/download/v1.1.0/";
+export const releaseBase = (agent: string) =>
+  repo + "/releases/download/" + (agent === "Codex" ? "v1.0.0" : "v1.1.0") + "/";
 export const file = (v: Film, s = "preview.mp4") =>
   base + "media/" + v.id + "/" + s;
-export const original = (v: Film) =>
-  isPages && v.agent === "Gemini"
-    ? releaseBase + v.id + ".mp4"
-    : file(v, v.id + ".mp4");
+export const original = (v: Film) => releaseBase(v.agent) + v.id + ".mp4";
 export const time = (n: number) =>
   [Math.floor(n / 60), Math.floor(n % 60)]
     .map((p) => String(p).padStart(2, "0"))
