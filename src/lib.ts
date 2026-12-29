@@ -9,6 +9,7 @@ export const repo =
   "https://github.com/ArigatoChan69/ai-video-editing-benchmark";
 export const isPages =
   typeof location !== "undefined" && location.hostname.endsWith("github.io");
+export const isHosted = (v: Film) => !isPages || v.agent === "Gemini";
 export const releaseBase = repo + "/releases/download/v1.1.0/";
 export const file = (v: Film, s = "preview.mp4") =>
   base + "media/" + v.id + "/" + s;

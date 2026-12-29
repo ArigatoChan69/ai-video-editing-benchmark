@@ -14,7 +14,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
-import { films, file, original, isPages, kind, mb, num, time, play, type Film } from "./lib";
+import { films, file, original, isPages, isHosted, kind, mb, num, time, play, type Film } from "./lib";
 import pairs from "../data/comparisons.json";
 
 const categories = [
@@ -59,6 +59,12 @@ const crossPairs = (pairs as Pair[]).filter((p) => {
   return a && b && a.agent !== b.agent;
 });
 
+const playablePairs = (pairs as Pair[]).filter((p) => {
+  const a = films.find((f) => f.id === p.ids[0]);
+  const b = films.find((f) => f.id === p.ids[1]);
+  return a && b && a.agent === "Gemini" && b.agent === "Gemini" && a.kind === "final";
+});
+
 function exportFile(r: Rating, csv: boolean) {
   const text = csv
     ? [
@@ -89,7 +95,18 @@ export default function Compare({
 }) {
   const [review, setReview] = useState<Rating | null>(() => {
     const r = load();
-    return r && r.ids.every((id) => films.some((v) => v.id === id)) ? r : null;
+    const valid =
+      r &&
+      r.ids.every((id) => {
+        const f = films.find((v) => v.id === id);
+        return f && isHosted(f);
+      });
+    if (r && !valid) {
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+    }
+    return valid ? r : null;
   });
 
   const defaultPair = (() => {
@@ -134,7 +151,8 @@ export default function Compare({
   const root = useRef<HTMLDivElement>(null),
     refs = useRef<(HTMLVideoElement | null)[]>([]);
   const vs = ids.map((id) => films.find((v) => v.id === id)),
-    ready = vs.every(Boolean);
+    ready = vs.every(Boolean),
+    bothHosted = vs.every((v) => !!v && isHosted(v));
   const pair = (pairs as Pair[]).find((p) =>
     ids.every((id) => p.ids.includes(id)),
   );
@@ -263,7 +281,7 @@ export default function Compare({
               {copied ? "Copied" : "Copy link"}
             </button>
           )}
-          {ready && !review && (
+          {ready && bothHosted && !review && (
             <button onClick={start}>
               <EyeOff />
               Blind review
@@ -272,26 +290,48 @@ export default function Compare({
         </div>
       </div>
 
-      {!review && crossPairs.length > 0 && (
+      {!review && (crossPairs.length > 0 || playablePairs.length > 0) && (
         <div className="row" style={{ marginBottom: 12 }}>
           <select
             aria-label="Matched pairs"
             style={{ width: "100%", maxWidth: "100%" }}
             value={
-              crossPairs.find((p) => ids.every((id) => p.ids.includes(id)))
+              [...playablePairs, ...crossPairs]
+                .find((p) => ids.every((id) => p.ids.includes(id)))
                 ?.ids.join("|") || ""
             }
             onChange={(e) => {
               if (e.target.value) change(e.target.value.split("|"));
             }}
           >
-            <option value="">Jump to matched Codex vs Gemini pair…</option>
-            {crossPairs.map((p) => (
-              <option key={p.ids.join("|")} value={p.ids.join("|")}>
-                [{p.match === "Same source segment" ? "Cat A · Source sync" : "Cat B · Same topic"}]{" "}
-                {p.topic || p.ids.join(" vs ")}
-              </option>
-            ))}
+            <option value="">Jump to comparison pair…</option>
+            {isPages && (
+              <optgroup label="Playable now on GitHub Pages (Gemini A/B & Clean)">
+                {playablePairs.slice(0, 8).map((p) => {
+                  const a = films.find((f) => f.id === p.ids[0])!;
+                  const b = films.find((f) => f.id === p.ids[1])!;
+                  return (
+                    <option key={p.ids.join("|")} value={p.ids.join("|")}>
+                      [Playable] {num(a)} · {a.title} ({kind(a)} vs {kind(b)})
+                    </option>
+                  );
+                })}
+              </optgroup>
+            )}
+            <optgroup
+              label={
+                isPages
+                  ? "Codex vs Gemini pairs (Codex videos require local import)"
+                  : "Matched Codex vs Gemini pairs"
+              }
+            >
+              {crossPairs.map((p) => (
+                <option key={p.ids.join("|")} value={p.ids.join("|")}>
+                  [{p.match === "Same source segment" ? "Cat A · Source sync" : "Cat B · Same topic"}]{" "}
+                  {p.topic || p.ids.join(" vs ")}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </div>
       )}
@@ -387,14 +427,14 @@ export default function Compare({
             ) : !blind ? (
               <p>{v && describe(v)}</p>
             ) : null}
-            {v ? (
+            {v && isHosted(v) ? (
               <>
                 <video
                   key={v.id}
                   ref={(el) => {
                     refs.current[i] = el;
                   }}
-                  preload="metadata"
+                  preload="auto"
                   playsInline
                   poster={file(v, "poster.webp")}
                   src={file(v)}
@@ -412,7 +452,7 @@ export default function Compare({
                   }}
                   onClick={() => {
                     const el = refs.current[i]!;
-                    if (mode !== "independent" && ready) {
+                    if (mode !== "independent" && ready && bothHosted) {
                       el.paused ? both() : pause();
                     } else el.paused ? play(el) : el.pause();
                   }}
@@ -426,7 +466,7 @@ export default function Compare({
                     </small>
                   </p>
                 )}
-                {(!ready || mode === "independent") && (
+                {(!ready || !bothHosted || mode === "independent") && (
                   <div className="actions">
                     <button
                       onClick={() => {
@@ -456,6 +496,16 @@ export default function Compare({
                   </div>
                 )}
               </>
+            ) : v ? (
+              <div className="pending">
+                <span className="mint">●</span>
+                <h3>{v.agent} video not hosted yet</h3>
+                <p>
+                  {v.agent} media files haven’t been uploaded to GitHub Pages
+                  yet. Pick any <strong>Google Gemini</strong> video above to
+                  play live, or run locally with your imported {v.agent} folder.
+                </p>
+              </div>
             ) : (
               <div className="pending">
                 <span className="violet">✧</span>
