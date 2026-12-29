@@ -119,6 +119,13 @@ function Hover({ v, hero = false }: { v: Film; hero?: boolean }) {
         loading={hero ? "eager" : "lazy"}
         src={file(v, hero && v.cover ? "cover.png" : "poster.webp")}
         alt=""
+        onError={(e) => {
+          const img = e.currentTarget;
+          if (!img.dataset.fallback) {
+            img.dataset.fallback = "1";
+            img.src = base + "assets/banner.svg";
+          }
+        }}
       />
       <video
         muted
@@ -641,7 +648,7 @@ function App() {
       </main>
       <footer className="wrap row">
         <span>
-          <LockKeyhole size={14} /> Private screening · Local only
+          <LockKeyhole size={14} /> AI Video Benchmark · OpenAI Codex vs Google Gemini
         </span>
         <a href="#/methodology">Methodology ↗</a>
       </footer>

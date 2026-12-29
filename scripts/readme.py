@@ -5,7 +5,7 @@ videos = json.loads(Path("data/videos.json").read_text())
 pairs = json.loads(Path("data/comparisons.json").read_text())
 info = json.loads(Path("data/benchmark.json").read_text())
 by_id = {v["id"]: v for v in videos}
-base = "http://127.0.0.1:4173/"
+base = "https://arigatochan69.github.io/ai-video-editing-benchmark/"
 
 codex_v = [v for v in videos if v["agent"] == "Codex"]
 gemini_v = [v for v in videos if v["agent"] == "Gemini"]
@@ -22,11 +22,11 @@ with open("README.md", "w", encoding="utf-8") as f:
 
 # AI Video Benchmark
 
-**Private · v{info['version']}**  &nbsp; / &nbsp;  [Local showcase]({base}#/showcase)  &nbsp; / &nbsp;  [Compare]({base}#/compare)  &nbsp; / &nbsp;  [Methodology]({base}#/methodology)  &nbsp; / &nbsp;  [Local downloads]({base}#/downloads)  &nbsp; / &nbsp;  [Releases](https://github.com/ArigatoChan69/ai-video-editing-benchmark/releases)
+**Public · v{info['version']}**  &nbsp; / &nbsp;  [Live website]({base})  &nbsp; / &nbsp;  [Showcase]({base}#/showcase)  &nbsp; / &nbsp;  [Compare]({base}#/compare)  &nbsp; / &nbsp;  [Methodology]({base}#/methodology)  &nbsp; / &nbsp;  [Downloads]({base}#/downloads)  &nbsp; / &nbsp;  [Releases](https://github.com/ArigatoChan69/ai-video-editing-benchmark/releases)
 
 Explore how OpenAI Codex and Google Gemini independently select, pace, design motion graphics and caption short vertical stories from the same 81-minute Malay documentary. Both collections are now integrated for side-by-side and randomized blind comparison.
 
-> **Access** · Start the local screening server before following any watch or download link. The links point to your own computer. All videos, screenshots and stills remain outside Git per `MEDIA-RIGHTS.md`. Private releases contain code and measured metadata only. GitHub Pages is disabled.
+> **Live Website** · Published on GitHub Pages at [{base}]({base}). Per `MEDIA-RIGHTS.md`, third-party source video binaries remain outside Git; run `npm run media:import` + `python3 scripts/serve.py` locally to stream full video files side-by-side.
 
 ## Technical summary
 
