@@ -14,7 +14,7 @@ import {
   Copy,
   Check,
 } from "lucide-react";
-import { films, file, original, kind, mb, num, time, play, type Film } from "./lib";
+import { films, file, original, isPages, kind, mb, num, time, play, type Film } from "./lib";
 import pairs from "../data/comparisons.json";
 
 const categories = [
@@ -107,6 +107,12 @@ export default function Compare({
         (v) => v.agent !== initial.agent && v.kind === initial.kind,
       );
       return [initial.id, otherAgent?.id || ""];
+    }
+    if (isPages) {
+      return [
+        "gemini-01-rakyat-malaysia-hamba-scammer-kemboja",
+        "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-alt",
+      ];
     }
     if (crossPairs.length) return [...crossPairs[0].ids];
     const first = films[0];
