@@ -143,9 +143,11 @@ function Hover({ v, hero = false }: { v: Film; hero?: boolean }) {
   );
 }
 function Home() {
-  const picks = [9, 1, 6]
-    .map((n) => finals.find((v) => v.number === n))
-    .filter((v) => !!v);
+  const picks = [
+    finals.find((v) => v.agent === "Gemini" && v.number === 1),
+    finals.find((v) => v.agent === "Codex" && v.number === 1),
+    finals.find((v) => v.agent === "Gemini" && v.number === 3),
+  ].filter((v): v is Film => !!v);
   return (
     <>
       <section className="hero">
@@ -543,16 +545,37 @@ function Method() {
         three additional openings.
       </p>
       <h3>Measured output</h3>
+      {agents.map((ag) => {
+        const all = films.filter((v) => v.agent === ag);
+        const f = all.filter((v) => v.kind === "final");
+        const totDur = f.reduce((n, v) => n + v.duration, 0);
+        const avgDur = f.length ? totDur / f.length : 0;
+        const totBytes = all.reduce((n, v) => n + v.bytes, 0);
+        const avgBytes = all.length ? totBytes / all.length : 0;
+        const lufsVals = all
+          .map((v) => v.lufs)
+          .filter((x): x is number => x != null);
+        const lufsStr = lufsVals.length
+          ? `${Math.min(...lufsVals).toFixed(1)} to ${Math.max(...lufsVals).toFixed(1)} LUFS`
+          : "Not recorded";
+        return (
+          <p key={ag}>
+            <strong className={ag === "Gemini" ? "violet" : "mint"}>
+              {ag === "Codex" ? "OpenAI Codex" : "Google Gemini"}
+            </strong>{" "}
+            — {f.length} final edits ({all.length} total files) · Total final
+            runtime {time(totDur)} (avg {avgDur.toFixed(1)}s) · 1080 × 1920 @ 60
+            fps H.264 / AAC 48 kHz · Total {(totBytes / 1e6).toFixed(1)} MB (avg{" "}
+            {(avgBytes / 1e6).toFixed(1)} MB) · Loudness {lufsStr}.
+          </p>
+        );
+      })}
       <p>
-        Codex produced {finals.filter((v) => v.agent === "Codex").length}{" "}
-        primary edits. The original Codex exports use 1080 × 1920 H.264 High, 60
-        fps and AAC at 48 kHz. Measured loudness was −14 LUFS, with true peaks
-        from −1.7 to −1.4 dBTP. The source cadence is 25 fps.
-      </p>
-      <p>
-        Remotion, React, TypeScript, Python, OpenCV and FFmpeg. Four CPU cores
-        and 7.8 GiB RAM. Exact editing model and production time were not
-        recorded in the project files.
+        Both agents ran on 4 CPU cores and 7.8 GiB RAM. Codex used React,
+        TypeScript, Remotion, Python, OpenCV and FFmpeg (exact model not
+        recorded). Gemini (gemini-4-neon, medium reasoning) authored a
+        Remotion + React + TypeScript system and rendered via a Pillow + libass
+        + FFmpeg 60 fps pipeline.
       </p>
       <h3>How to compare</h3>
       <p>
@@ -592,14 +615,15 @@ function App() {
     window.addEventListener("hashchange", h);
     return () => window.removeEventListener("hashchange", h);
   }, []);
-  const [, page, id] = route.split("/"),
-    v = films.find((v) => v.id === id);
+  const [, page, id, id2] = route.split("/"),
+    v = films.find((v) => v.id === id),
+    v2 = films.find((v) => v.id === id2);
   return (
     <>
       <Header page={page} />
       <main>
         {page === "compare" ? (
-          <Compare initial={v} />
+          <Compare key={(id || "") + "|" + (id2 || "")} initial={v} second={v2} />
         ) : page === "methodology" ? (
           <Method />
         ) : page === "downloads" ? (

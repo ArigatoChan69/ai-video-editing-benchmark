@@ -10,8 +10,11 @@ import {
   EyeOff,
   StepForward,
   StepBack,
+  ArrowDownToLine,
+  Copy,
+  Check,
 } from "lucide-react";
-import { films, file, kind, num, time, play, type Film } from "./lib";
+import { films, file, original, kind, mb, num, time, play, type Film } from "./lib";
 import pairs from "../data/comparisons.json";
 
 const categories = [
@@ -28,11 +31,14 @@ type Rating = {
   ids: string[];
   values: number[][];
   pick: string;
+  notes?: string;
   revealed: boolean;
 };
 type Pair = {
   ids: string[];
   match: string;
+  topic?: string;
+  notes?: string;
   starts?: number[];
   length?: number;
 };
@@ -46,6 +52,13 @@ function load(): Rating | null {
 }
 const describe = (v: Film) =>
   v.agent + " · " + num(v) + " · " + kind(v) + " · " + v.title;
+
+const crossPairs = (pairs as Pair[]).filter((p) => {
+  const a = films.find((f) => f.id === p.ids[0]);
+  const b = films.find((f) => f.id === p.ids[1]);
+  return a && b && a.agent !== b.agent;
+});
+
 function exportFile(r: Rating, csv: boolean) {
   const text = csv
     ? [
@@ -54,6 +67,7 @@ function exportFile(r: Rating, csv: boolean) {
           [n, r.values[0][i], r.values[1][i]].join(","),
         ),
         "Preference," + r.pick + ",",
+        ...(r.notes ? ["Notes,\"" + r.notes.replaceAll('"', '""') + "\","] : []),
         ...(r.revealed ? ["Editors," + r.ids.join(",")] : []),
       ].join("\r\n")
     : JSON.stringify(r.revealed ? r : { ...r, ids: ["A", "B"] }, null, 2);
@@ -65,25 +79,52 @@ function exportFile(r: Rating, csv: boolean) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-export default function Compare({ initial }: { initial?: Film }) {
+
+export default function Compare({
+  initial,
+  second,
+}: {
+  initial?: Film;
+  second?: Film;
+}) {
   const [review, setReview] = useState<Rating | null>(() => {
     const r = load();
     return r && r.ids.every((id) => films.some((v) => v.id === id)) ? r : null;
   });
-  const first = initial || films[0];
-  const [ids, setIds] = useState<string[]>(
-    review?.ids || [
+
+  const defaultPair = (() => {
+    if (initial && second && initial.id !== second.id)
+      return [initial.id, second.id];
+    if (initial) {
+      const matched = crossPairs.find((p) => p.ids.includes(initial.id));
+      if (matched) {
+        const other = matched.ids.find((id) => id !== initial.id) || "";
+        return initial.agent === "Codex"
+          ? [initial.id, other]
+          : [other, initial.id];
+      }
+      const otherAgent = films.find(
+        (v) => v.agent !== initial.agent && v.kind === initial.kind,
+      );
+      return [initial.id, otherAgent?.id || ""];
+    }
+    if (crossPairs.length) return [...crossPairs[0].ids];
+    const first = films[0];
+    return [
       first.id,
       films.find((v) => v.agent !== first.agent && v.kind === first.kind)?.id ||
         "",
-    ],
-  );
+    ];
+  })();
+
+  const [ids, setIds] = useState<string[]>(review?.ids || defaultPair);
   const [mode, Mode] = useState("elapsed"),
     [audio, Audio] = useState(0),
     [rate, Rate] = useState(1),
     [active, Active] = useState(-1),
     [pos, Pos] = useState(0),
-    [err, Err] = useState("");
+    [err, Err] = useState(""),
+    [copied, Copied] = useState(false);
   const root = useRef<HTMLDivElement>(null),
     refs = useRef<(HTMLVideoElement | null)[]>([]);
   const vs = ids.map((id) => films.find((v) => v.id === id)),
@@ -99,7 +140,7 @@ export default function Compare({ initial }: { initial?: Film }) {
     mode === "source" && pair?.length
       ? pair.length
       : Math.min(...vs.filter(Boolean).map((v) => v!.duration));
-  const blind = review && !review.revealed;
+  const blind = !!(review && !review.revealed);
   const pause = () => refs.current.forEach((v) => v?.pause());
   function seek(t: number) {
     t = Math.max(0, Math.min(t, limit));
@@ -116,6 +157,7 @@ export default function Compare({ initial }: { initial?: Film }) {
     Audio(0);
     Err("");
     Active(-1);
+    Copied(false);
   }
   function save(r: Rating | null) {
     setReview(r);
@@ -136,6 +178,7 @@ export default function Compare({ initial }: { initial?: Film }) {
       ids: list,
       values: [Array(8).fill(0), Array(8).fill(0)],
       pick: "",
+      notes: "",
       revealed: false,
     });
   }
@@ -187,41 +230,80 @@ export default function Compare({ initial }: { initial?: Film }) {
   };
   const done =
     review?.pick && review.values.flat().every((n) => n >= 1 && n <= 10);
+
+  const shareUrl =
+    location.origin +
+    location.pathname +
+    "#/compare/" +
+    ids.filter(Boolean).join("/");
+
   return (
     <section className="wrap block compare" ref={root}>
       <div className="row">
         <h2>{blind ? "Blind review" : "Compare edits"}</h2>
-        {ready && !review && (
-          <button onClick={start}>
-            <EyeOff />
-            Blind review
-          </button>
-        )}
+        <div className="actions">
+          {!blind && ready && (
+            <button
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(shareUrl);
+                  Copied(true);
+                } catch {
+                  prompt("Comparison link", shareUrl);
+                }
+              }}
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              {copied ? "Copied" : "Copy link"}
+            </button>
+          )}
+          {ready && !review && (
+            <button onClick={start}>
+              <EyeOff />
+              Blind review
+            </button>
+          )}
+        </div>
       </div>
+
+      {!review && crossPairs.length > 0 && (
+        <div className="row" style={{ marginBottom: 12 }}>
+          <select
+            aria-label="Matched pairs"
+            style={{ width: "100%", maxWidth: "100%" }}
+            value={
+              crossPairs.find((p) => ids.every((id) => p.ids.includes(id)))
+                ?.ids.join("|") || ""
+            }
+            onChange={(e) => {
+              if (e.target.value) change(e.target.value.split("|"));
+            }}
+          >
+            <option value="">Jump to matched Codex vs Gemini pair…</option>
+            {crossPairs.map((p) => (
+              <option key={p.ids.join("|")} value={p.ids.join("|")}>
+                [{p.match === "Same source segment" ? "Cat A · Source sync" : "Cat B · Same topic"}]{" "}
+                {p.topic || p.ids.join(" vs ")}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       <p>
         {ready
           ? (pair?.match || "Unmatched") +
+            (pair?.topic && !blind ? " · " + pair.topic : "") +
             " · " +
             (mode === "source"
-              ? "Verified shared interval"
+              ? "Verified shared interval (" + (pair?.length || 0).toFixed(1) + "s)"
               : mode === "elapsed"
                 ? "Elapsed sync stops at the shorter edit."
                 : "Independent playback")
           : "Pick a second edit to compare timing, captions and sound."}
       </p>
-      {!ready && (
-        <button
-          onClick={() =>
-            change([
-              ids[0],
-              films.find((v) => v.number === vs[0]?.number && v.id !== ids[0])!
-                .id,
-            ])
-          }
-        >
-          Compare two Codex versions <ArrowLeftRight />
-        </button>
-      )}
+      {!blind && pair?.notes && <p><small>{pair.notes}</small></p>}
+
       {ready && (
         <div className="switches">
           {["Both", "A", "B"].map((s, i) => (
@@ -257,15 +339,27 @@ export default function Compare({ initial }: { initial?: Film }) {
                     ? "OpenAI Codex"
                     : "Google Gemini"}
               </strong>
-              {v && (
-                <button
-                  aria-label={"Audio " + (i ? "B" : "A")}
-                  aria-pressed={i === audio}
-                  onClick={() => Audio(i === audio ? -1 : i)}
-                >
-                  {audio === i ? <Volume2 /> : <VolumeX />}
-                </button>
-              )}
+              <div className="actions">
+                {v && !blind && (
+                  <a
+                    className="icon"
+                    aria-label={"Download " + v.id}
+                    download
+                    href={original(v)}
+                  >
+                    <ArrowDownToLine size={17} />
+                  </a>
+                )}
+                {v && (
+                  <button
+                    aria-label={"Audio " + (i ? "B" : "A")}
+                    aria-pressed={i === audio}
+                    onClick={() => Audio(i === audio ? -1 : i)}
+                  >
+                    {audio === i ? <Volume2 /> : <VolumeX />}
+                  </button>
+                )}
+              </div>
             </div>
             {!review ? (
               <select
@@ -299,7 +393,11 @@ export default function Compare({ initial }: { initial?: Film }) {
                   poster={file(v, "poster.webp")}
                   src={file(v)}
                   onError={() =>
-                    Err("Preview unavailable. Check your local media import.")
+                    Err(
+                      "Preview unavailable for " +
+                        (blind ? "Editor " + (i ? "B" : "A") : v.agent) +
+                        ". Import that agent's local media to play.",
+                    )
                   }
                   onLoadedMetadata={(e) => {
                     e.currentTarget.muted = i !== audio;
@@ -313,6 +411,15 @@ export default function Compare({ initial }: { initial?: Film }) {
                     } else el.paused ? play(el) : el.pause();
                   }}
                 />
+                {!blind && (
+                  <p>
+                    <small>
+                      {time(v.duration)} · {v.width}×{v.height} · {v.fps} fps ·{" "}
+                      {mb(v)}
+                      {v.lufs != null ? ` · ${v.lufs} LUFS` : ""}
+                    </small>
+                  </p>
+                )}
                 {(!ready || mode === "independent") && (
                   <div className="actions">
                     <button
@@ -346,8 +453,8 @@ export default function Compare({ initial }: { initial?: Film }) {
             ) : (
               <div className="pending">
                 <span className="violet">✧</span>
-                <h3>Coming soon</h3>
-                <p>Gemini edits haven’t been added yet.</p>
+                <h3>Select an edit</h3>
+                <p>Choose any Codex or Gemini video from the list above.</p>
               </div>
             )}
           </div>
@@ -450,8 +557,8 @@ export default function Compare({ initial }: { initial?: Film }) {
         <div className="ratings">
           <h3>Your scorecard</h3>
           <p>
-            1 to 10 · Saved only in this browser. Video content may offer clues
-            to identity.
+            1 to 10 · Saved only in this browser. Video content or visual style
+            may offer clues to identity.
           </p>
           {categories.map((c, j) => (
             <div className="score" key={c}>
@@ -480,7 +587,7 @@ export default function Compare({ initial }: { initial?: Film }) {
           ))}
           <div className="actions">
             My pick{" "}
-            {["A", "B"].map((s) => (
+            {["A", "Tie", "B"].map((s) => (
               <button
                 key={s}
                 disabled={review.revealed}
@@ -499,6 +606,17 @@ export default function Compare({ initial }: { initial?: Film }) {
               </button>
             )}
           </div>
+          <label style={{ display: "block", marginTop: 10 }}>
+            <small>Personal notes (optional)</small>
+            <input
+              type="text"
+              disabled={review.revealed}
+              placeholder="Add your comparison notes…"
+              value={review.notes || ""}
+              onChange={(e) => save({ ...review, notes: e.target.value })}
+              style={{ width: "100%", marginTop: 4 }}
+            />
+          </label>
           {done && (
             <p>
               {review.values
@@ -520,7 +638,7 @@ export default function Compare({ initial }: { initial?: Film }) {
             <button
               onClick={() => {
                 save(null);
-                change([first.id, ""]);
+                change(defaultPair);
               }}
             >
               Reset ratings

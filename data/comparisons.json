@@ -190,5 +190,302 @@
       0
     ],
     "length": 18.116667
+  },
+  {
+    "ids": [
+      "codex-01-pelarian-carlos-ghosn",
+      "gemini-04-carlos-ghosn-lari-dalam-kotak-audio"
+    ],
+    "match": "Same source segment",
+    "topic": "Pelarian Carlos Ghosn dari Jepun dalam kotak audio",
+    "notes": "Both agents selected the exact continuous Carlos Ghosn escape passage (Codex 2374.31–2410.35s; Gemini 2368.20–2423.40s). Shared continuous overlap: 36.03s.",
+    "starts": [
+      0.0,
+      6.11
+    ],
+    "length": 36.04
+  },
+  {
+    "ids": [
+      "codex-05-jerat-kerja-kemboja",
+      "gemini-01-rakyat-malaysia-hamba-scammer-kemboja"
+    ],
+    "match": "Same source segment",
+    "topic": "Rakyat Malaysia diperdaya sindiket scammer Kemboja",
+    "notes": "Both agents opened on the exact same Malaysian victims passage in Cambodia (Codex 3156.27–3179.32s; Gemini 3156.40–3208.10s). Shared continuous overlap: 22.92s.",
+    "starts": [
+      0.13,
+      0.0
+    ],
+    "length": 22.92
+  },
+  {
+    "ids": [
+      "codex-04-takut-pulang-awal",
+      "gemini-05-karoshi-kerja-110-jam-mati-usia-34"
+    ],
+    "match": "Same source segment",
+    "topic": "Budaya kerja lebih masa & Karoshi di Jepun",
+    "notes": "Continuous overlap on Japan's overtime culture passage where workers fear leaving early (Codex 1147.74–1164.58s; Gemini 1105.75–1153.35s). Shared overlap: 5.61s.",
+    "starts": [
+      0.0,
+      41.99
+    ],
+    "length": 5.61
+  },
+  {
+    "ids": [
+      "codex-06-potret-korea-utara",
+      "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin"
+    ],
+    "match": "Similar topic",
+    "topic": "Kultus potret pemimpin di Korea Utara",
+    "notes": "Both clips examine North Korea's mandatory Kim portraits: Codex focuses on moving into a new home (110.48–130.80s); Gemini covers the 2008 & 2012 flood incidents (165.40–211.65s)."
+  },
+  {
+    "ids": [
+      "codex-08-internet-dan-bekalan",
+      "gemini-03-92-peratus-duit-dunia-hanya-online"
+    ],
+    "match": "Similar topic",
+    "topic": "Kesan Global Internet Blackout",
+    "notes": "Both clips come from Chapter 7 (Global Blackout): Codex covers Week 1 supply chain disruption (4578.83–4605.67s); Gemini covers Day 1 banking & 92% digital money (4508.85–4548.55s)."
+  },
+  {
+    "ids": [
+      "codex-03-deep-web-harian",
+      "gemini-06-dark-web-dicipta-tentera-laut-as"
+    ],
+    "match": "Similar topic",
+    "topic": "Deep Web & sejarah Dark Web",
+    "notes": "Both clips come from Chapter 6 (Dark Web): Codex explains everyday Deep Web usage (3370.55–3387.03s); Gemini explains the US Navy & MIT Tor origins (3518.00–3568.40s)."
+  },
+  {
+    "ids": [
+      "codex-07-counterstrike-jepun",
+      "gemini-07-bajet-perang-jepun-tertinggi-sejak-1958"
+    ],
+    "match": "Similar topic",
+    "topic": "Kebangkitan pertahanan & ketenteraan Jepun",
+    "notes": "Both clips come from Chapter 3 (Japan military buildup): Codex explains Counterstrike doctrine (1901.45–1922.13s); Gemini compares Japan's $62.2B budget against China's $336B (2060.55–2119.70s)."
+  },
+  {
+    "ids": [
+      "codex-02-masalah-8050",
+      "gemini-09-jepun-sedang-memecut-ke-arah-kepupusan"
+    ],
+    "match": "Similar topic",
+    "topic": "Krisis sosial & demografi Jepun",
+    "notes": "Both clips come from Chapter 2 (Sisi Gelap Jepun): Codex highlights the 8050 Hikikomori issue (1314.30–1337.67s); Gemini highlights the 720K births vs 1.6M deaths demographic drop (two-segment edit)."
+  },
+  {
+    "ids": [
+      "codex-09-aurora-mexico",
+      "gemini-10-amaran-30-minit-ribut-solar-lumpuhkan-internet"
+    ],
+    "match": "Similar topic",
+    "topic": "Ancaman ribut geomagnetik solar",
+    "notes": "Both clips examine solar storms from Chapter 7: Codex covers the 1859 Carrington Event (4703.17–4727.12s); Gemini covers 40 Starlink losses & NASA's 30-minute warning limit (two-segment edit)."
+  },
+  {
+    "ids": [
+      "codex-10-krisis-makanan",
+      "gemini-08-hukuman-tiga-generasi-kem-14-korea-utara"
+    ],
+    "match": "Similar topic",
+    "topic": "Penindasan & krisis kemanusiaan Korea Utara",
+    "notes": "Both clips come from Chapter 1 (North Korea): Codex covers the 1990s food crisis (322.53–340.64s); Gemini covers Yon-jua-je three-generation punishment & Camp 14 (595.90–649.65s)."
+  },
+  {
+    "ids": [
+      "gemini-01-rakyat-malaysia-hamba-scammer-kemboja",
+      "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-alt"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 51.7
+  },
+  {
+    "ids": [
+      "gemini-01-rakyat-malaysia-hamba-scammer-kemboja",
+      "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 51.7
+  },
+  {
+    "ids": [
+      "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-alt",
+      "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 51.7
+  },
+  {
+    "ids": [
+      "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin",
+      "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin-alt"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 46.25
+  },
+  {
+    "ids": [
+      "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin",
+      "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 46.25
+  },
+  {
+    "ids": [
+      "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin-alt",
+      "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 46.25
+  },
+  {
+    "ids": [
+      "gemini-03-92-peratus-duit-dunia-hanya-online",
+      "gemini-03-92-peratus-duit-dunia-hanya-online-alt"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 39.7
+  },
+  {
+    "ids": [
+      "gemini-03-92-peratus-duit-dunia-hanya-online",
+      "gemini-03-92-peratus-duit-dunia-hanya-online-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 39.7
+  },
+  {
+    "ids": [
+      "gemini-03-92-peratus-duit-dunia-hanya-online-alt",
+      "gemini-03-92-peratus-duit-dunia-hanya-online-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 39.7
+  },
+  {
+    "ids": [
+      "gemini-04-carlos-ghosn-lari-dalam-kotak-audio",
+      "gemini-04-carlos-ghosn-lari-dalam-kotak-audio-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 55.2
+  },
+  {
+    "ids": [
+      "gemini-05-karoshi-kerja-110-jam-mati-usia-34",
+      "gemini-05-karoshi-kerja-110-jam-mati-usia-34-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 47.6
+  },
+  {
+    "ids": [
+      "gemini-06-dark-web-dicipta-tentera-laut-as",
+      "gemini-06-dark-web-dicipta-tentera-laut-as-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 50.4
+  },
+  {
+    "ids": [
+      "gemini-07-bajet-perang-jepun-tertinggi-sejak-1958",
+      "gemini-07-bajet-perang-jepun-tertinggi-sejak-1958-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 59.15
+  },
+  {
+    "ids": [
+      "gemini-08-hukuman-tiga-generasi-kem-14-korea-utara",
+      "gemini-08-hukuman-tiga-generasi-kem-14-korea-utara-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 53.75
+  },
+  {
+    "ids": [
+      "gemini-09-jepun-sedang-memecut-ke-arah-kepupusan",
+      "gemini-09-jepun-sedang-memecut-ke-arah-kepupusan-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 42.3
+  },
+  {
+    "ids": [
+      "gemini-10-amaran-30-minit-ribut-solar-lumpuhkan-internet",
+      "gemini-10-amaran-30-minit-ribut-solar-lumpuhkan-internet-clean"
+    ],
+    "match": "Same source segment",
+    "starts": [
+      0,
+      0
+    ],
+    "length": 49.65
   }
 ]

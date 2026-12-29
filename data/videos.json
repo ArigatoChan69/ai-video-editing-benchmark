@@ -25,6 +25,31 @@
     "sha256": "907796c912468e56b7ed52cbe7eeb30b71b5e75ffffb167fd8b4e1f77fdd493c"
   },
   {
+    "id": "gemini-01-rakyat-malaysia-hamba-scammer-kemboja",
+    "agent": "Gemini",
+    "number": 1,
+    "kind": "final",
+    "title": "Rakyat Malaysia Dipaksa Jadi Hamba Scammer Di Kemboja",
+    "filename": "01_rakyat_malaysia_hamba_scammer_kemboja.mp4",
+    "added": 1798448327,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.1,
+    "source": [
+      3156.4,
+      3208.1
+    ],
+    "duration": 51.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 21189128,
+    "sha256": "3308417a54feefc08ab898070c08a64c6ac94fc574146a2be9c35a41bc9c4ff0"
+  },
+  {
     "id": "codex-01-pelarian-carlos-ghosn-alt",
     "agent": "Codex",
     "number": 1,
@@ -48,6 +73,31 @@
     "audio": "aac",
     "bytes": 9413943,
     "sha256": "6cc98d434520e257b271228cd922475ca4411e004dc7062d196a244ee2fd54bc"
+  },
+  {
+    "id": "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-alt",
+    "agent": "Gemini",
+    "number": 1,
+    "kind": "alt",
+    "title": "Rakyat Malaysia Dipaksa Jadi Hamba Scammer Di Kemboja",
+    "filename": "01_rakyat_malaysia_hamba_scammer_kemboja.mp4",
+    "added": 1798449262,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": [
+      3156.4,
+      3208.1
+    ],
+    "duration": 51.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 17299693,
+    "sha256": "4ed1ce18003d17014e72fc4493f8fcfcab1e6f72e5de314c1f962a7c6eaa17f6"
   },
   {
     "id": "codex-01-pelarian-carlos-ghosn-clean",
@@ -75,6 +125,31 @@
     "sha256": "46c9d8bec55c742970d464442041349e1b3b294f5e931e3426fe95fb17c31ca2"
   },
   {
+    "id": "gemini-01-rakyat-malaysia-hamba-scammer-kemboja-clean",
+    "agent": "Gemini",
+    "number": 1,
+    "kind": "clean",
+    "title": "Rakyat Malaysia Dipaksa Jadi Hamba Scammer Di Kemboja",
+    "filename": "01_rakyat_malaysia_hamba_scammer_kemboja.mp4",
+    "added": 1798449415,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": [
+      3156.4,
+      3208.1
+    ],
+    "duration": 51.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 16314251,
+    "sha256": "2443e88e8aa4d88456f7e35ebe890028ca2fc80350194262e37c344f1cd6d000"
+  },
+  {
     "id": "codex-02-masalah-8050",
     "agent": "Codex",
     "number": 2,
@@ -98,6 +173,31 @@
     "audio": "aac",
     "bytes": 5816959,
     "sha256": "99617c63849e237cac00fea019402f208756fc69229fba2827ceca9786035ce8"
+  },
+  {
+    "id": "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin",
+    "agent": "Gemini",
+    "number": 2,
+    "kind": "final",
+    "title": "Bapa Lepaskan Anak Dalam Banjir Demi Gambar Pemimpin",
+    "filename": "02_bapa_lepaskan_anak_demi_gambar_pemimpin.mp4",
+    "added": 1798448516,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.1,
+    "source": [
+      165.4,
+      211.65
+    ],
+    "duration": 46.25,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 12870135,
+    "sha256": "ea9df0272ca576a156898217537fd740ab06ac7d5dccf0b28065fdbc1fe450b0"
   },
   {
     "id": "codex-02-masalah-8050-alt",
@@ -125,6 +225,31 @@
     "sha256": "5f87452217bba67590981f56461725594bc66284b01c8e834506ad2dae11ca48"
   },
   {
+    "id": "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin-alt",
+    "agent": "Gemini",
+    "number": 2,
+    "kind": "alt",
+    "title": "Bapa Lepaskan Anak Dalam Banjir Demi Gambar Pemimpin",
+    "filename": "02_bapa_lepaskan_anak_demi_gambar_pemimpin.mp4",
+    "added": 1798449277,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": [
+      165.4,
+      211.65
+    ],
+    "duration": 46.25,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 10175348,
+    "sha256": "a1e5cba21cdbc53795fc48a21afcbd537a928fa513e9321db34c444e331b9219"
+  },
+  {
     "id": "codex-02-masalah-8050-clean",
     "agent": "Codex",
     "number": 2,
@@ -148,6 +273,31 @@
     "audio": "aac",
     "bytes": 5347718,
     "sha256": "d760e238addcd85437eac5544671ee284a20f1e38c64c60d8f8adfa608084ed4"
+  },
+  {
+    "id": "gemini-02-bapa-lepaskan-anak-demi-gambar-pemimpin-clean",
+    "agent": "Gemini",
+    "number": 2,
+    "kind": "clean",
+    "title": "Bapa Lepaskan Anak Dalam Banjir Demi Gambar Pemimpin",
+    "filename": "02_bapa_lepaskan_anak_demi_gambar_pemimpin.mp4",
+    "added": 1798449483,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": [
+      165.4,
+      211.65
+    ],
+    "duration": 46.25,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 9246895,
+    "sha256": "3e583e165b220bbf87d62263270444c519e0eba1d3b4e3de4674a30702a15824"
   },
   {
     "id": "codex-03-deep-web-harian",
@@ -175,6 +325,31 @@
     "sha256": "2eacf10aaa620c0f45fb1f42e416f3c6f3ce03ee300ba4bb4356878a8715f74a"
   },
   {
+    "id": "gemini-03-92-peratus-duit-dunia-hanya-online",
+    "agent": "Gemini",
+    "number": 3,
+    "kind": "final",
+    "title": "92% Duit Dunia Hanya Wujud Online — Apa Jadi Jika Internet Mati?",
+    "filename": "03_92_peratus_duit_dunia_hanya_online.mp4",
+    "added": 1798448668,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.2,
+    "source": [
+      4508.85,
+      4548.55
+    ],
+    "duration": 39.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 6980551,
+    "sha256": "9dd22afd72111d3a6b0b30f69367628a3a20bb7eac057440d27299766157f952"
+  },
+  {
     "id": "codex-03-deep-web-harian-alt",
     "agent": "Codex",
     "number": 3,
@@ -198,6 +373,31 @@
     "audio": "aac",
     "bytes": 4740820,
     "sha256": "9f8db89a60c5bce273a7028a85415184639ec5d561956d4e32cabf4ce98a504d"
+  },
+  {
+    "id": "gemini-03-92-peratus-duit-dunia-hanya-online-alt",
+    "agent": "Gemini",
+    "number": 3,
+    "kind": "alt",
+    "title": "92% Duit Dunia Hanya Wujud Online — Apa Jadi Jika Internet Mati?",
+    "filename": "03_92_peratus_duit_dunia_hanya_online.mp4",
+    "added": 1798449363,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.2,
+    "source": [
+      4508.85,
+      4548.55
+    ],
+    "duration": 39.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 6982630,
+    "sha256": "44ea8ba3ac861a3477cddd3d8e086f4273d5419c64a016546b899aae8ce2908b"
   },
   {
     "id": "codex-03-deep-web-harian-clean",
@@ -225,6 +425,31 @@
     "sha256": "c7960f18c3f3a76164df752eaaa9aa9c324bd0ab0484a7749f446e24783504c0"
   },
   {
+    "id": "gemini-03-92-peratus-duit-dunia-hanya-online-clean",
+    "agent": "Gemini",
+    "number": 3,
+    "kind": "clean",
+    "title": "92% Duit Dunia Hanya Wujud Online — Apa Jadi Jika Internet Mati?",
+    "filename": "03_92_peratus_duit_dunia_hanya_online.mp4",
+    "added": 1798449511,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.2,
+    "source": [
+      4508.85,
+      4548.55
+    ],
+    "duration": 39.7,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 6297801,
+    "sha256": "36ee7a1e48b471e4ef38b48eb0deff97bd6f0c5f7e2f2670e3bd9da59a97398c"
+  },
+  {
     "id": "codex-04-takut-pulang-awal",
     "agent": "Codex",
     "number": 4,
@@ -248,6 +473,31 @@
     "audio": "aac",
     "bytes": 7720730,
     "sha256": "3b0e9c40e6779ef619e21dbf16b4486a6bbc7efd95fb78a8f28ceb0b23d4d818"
+  },
+  {
+    "id": "gemini-04-carlos-ghosn-lari-dalam-kotak-audio",
+    "agent": "Gemini",
+    "number": 4,
+    "kind": "final",
+    "title": "Cara Gila Bekas CEO Nissan Lari Dari Jepun Dalam Kotak Audio",
+    "filename": "04_carlos_ghosn_lari_dalam_kotak_audio.mp4",
+    "added": 1798448716,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.2,
+    "source": [
+      2368.2,
+      2423.4
+    ],
+    "duration": 55.2,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 12488708,
+    "sha256": "d00380069f28dfa5d313509a972bcdcc02de363dcf609304d7dcdd210f76b7f2"
   },
   {
     "id": "codex-04-takut-pulang-awal-clean",
@@ -275,6 +525,31 @@
     "sha256": "68619083897ec11cedf7cb2d3115de263534931e58ce1e35686b28ede2a0763e"
   },
   {
+    "id": "gemini-04-carlos-ghosn-lari-dalam-kotak-audio-clean",
+    "agent": "Gemini",
+    "number": 4,
+    "kind": "clean",
+    "title": "Cara Gila Bekas CEO Nissan Lari Dari Jepun Dalam Kotak Audio",
+    "filename": "04_carlos_ghosn_lari_dalam_kotak_audio.mp4",
+    "added": 1798449624,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.2,
+    "source": [
+      2368.2,
+      2423.4
+    ],
+    "duration": 55.2,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 11584501,
+    "sha256": "7077ea5e4c146af3f2020139d8aaf85e65ac184b235c187fc1292fe255962f99"
+  },
+  {
     "id": "codex-05-jerat-kerja-kemboja",
     "agent": "Codex",
     "number": 5,
@@ -298,6 +573,31 @@
     "audio": "aac",
     "bytes": 6708707,
     "sha256": "9735d7cb9767c77c85962374b46757041e7eb62f3d58292ad05824bb3039db79"
+  },
+  {
+    "id": "gemini-05-karoshi-kerja-110-jam-mati-usia-34",
+    "agent": "Gemini",
+    "number": 5,
+    "kind": "final",
+    "title": "Karoshi: Kerja 110 Jam Seminggu Hingga Maut Pada Usia 34 Tahun",
+    "filename": "05_karoshi_kerja_110_jam_mati_usia_34.mp4",
+    "added": 1798448815,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.1,
+    "source": [
+      1105.75,
+      1153.35
+    ],
+    "duration": 47.6,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 21596868,
+    "sha256": "c294c33dc11398aefe944da3d3716d2a409906d2ba4d35bbf472de08b5488396"
   },
   {
     "id": "codex-05-jerat-kerja-kemboja-clean",
@@ -325,6 +625,31 @@
     "sha256": "14d895f7443b8faf08f51d6a7cdae6ae283cbf36ebb9ca1c2945a80a325078d6"
   },
   {
+    "id": "gemini-05-karoshi-kerja-110-jam-mati-usia-34-clean",
+    "agent": "Gemini",
+    "number": 5,
+    "kind": "clean",
+    "title": "Karoshi: Kerja 110 Jam Seminggu Hingga Maut Pada Usia 34 Tahun",
+    "filename": "05_karoshi_kerja_110_jam_mati_usia_34.mp4",
+    "added": 1798449654,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": [
+      1105.75,
+      1153.35
+    ],
+    "duration": 47.6,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 21151900,
+    "sha256": "736ecc696d5e0a28785c779bfc251d0049c9eb63c69f03afb50e17e9e12ffbc5"
+  },
+  {
     "id": "codex-06-potret-korea-utara",
     "agent": "Codex",
     "number": 6,
@@ -348,6 +673,31 @@
     "audio": "aac",
     "bytes": 5045890,
     "sha256": "06169667d8c1fcc011dad8f27b575195dfe673c1d9e780e844c3a733e1b5a494"
+  },
+  {
+    "id": "gemini-06-dark-web-dicipta-tentera-laut-as",
+    "agent": "Gemini",
+    "number": 6,
+    "kind": "final",
+    "title": "Fakta Mengejutkan: Dark Web Sebenarnya Dicipta Oleh Tentera Laut AS",
+    "filename": "06_dark_web_dicipta_tentera_laut_as.mp4",
+    "added": 1798448850,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.2,
+    "source": [
+      3518.0,
+      3568.4
+    ],
+    "duration": 50.4,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 9855127,
+    "sha256": "721ade7c4ff6881d1753e9aff03146e7d5b06d4cbfec3a199f4d40dfe11d996f"
   },
   {
     "id": "codex-06-potret-korea-utara-clean",
@@ -375,6 +725,31 @@
     "sha256": "0cec15bb1e0384e1ce8f4e7fa48f53c583cf972f7800f50275b17277b336e7ad"
   },
   {
+    "id": "gemini-06-dark-web-dicipta-tentera-laut-as-clean",
+    "agent": "Gemini",
+    "number": 6,
+    "kind": "clean",
+    "title": "Fakta Mengejutkan: Dark Web Sebenarnya Dicipta Oleh Tentera Laut AS",
+    "filename": "06_dark_web_dicipta_tentera_laut_as.mp4",
+    "added": 1798449753,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.2,
+    "source": [
+      3518.0,
+      3568.4
+    ],
+    "duration": 50.4,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 8894528,
+    "sha256": "580459a898842ea0fd95353fcbed4dda50bcc32173610e2ebd095d529264c8b4"
+  },
+  {
     "id": "codex-07-counterstrike-jepun",
     "agent": "Codex",
     "number": 7,
@@ -398,6 +773,31 @@
     "audio": "aac",
     "bytes": 5181516,
     "sha256": "aeda935aefbc01cb655adfc6aa5aaff439bf0f695552f17b7fa23c8dd0922085"
+  },
+  {
+    "id": "gemini-07-bajet-perang-jepun-tertinggi-sejak-1958",
+    "agent": "Gemini",
+    "number": 7,
+    "kind": "final",
+    "title": "Bajet Tentera Jepun $62.2B Tertinggi Sejak 1958 — Bersedia Perang?",
+    "filename": "07_bajet_perang_jepun_tertinggi_sejak_1958.mp4",
+    "added": 1798448994,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.1,
+    "source": [
+      2060.55,
+      2119.7
+    ],
+    "duration": 59.15,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 21373817,
+    "sha256": "13ae17e7d525b50c57c7eaf2bd9b70d02f89d5a5587af7db12e35bf959dc3352"
   },
   {
     "id": "codex-07-counterstrike-jepun-clean",
@@ -425,6 +825,31 @@
     "sha256": "3eb2bbebb4a9acc69c49d27adf3940fc9760291ee16a4308237e2b52e44a7fb1"
   },
   {
+    "id": "gemini-07-bajet-perang-jepun-tertinggi-sejak-1958-clean",
+    "agent": "Gemini",
+    "number": 7,
+    "kind": "clean",
+    "title": "Bajet Tentera Jepun $62.2B Tertinggi Sejak 1958 — Bersedia Perang?",
+    "filename": "07_bajet_perang_jepun_tertinggi_sejak_1958.mp4",
+    "added": 1798449828,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": [
+      2060.55,
+      2119.7
+    ],
+    "duration": 59.15,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 20428345,
+    "sha256": "69993e9fcedf01ee4e830425ebcaefcd142b7a4c676d15b6f96b9d36d964b7d3"
+  },
+  {
     "id": "codex-08-internet-dan-bekalan",
     "agent": "Codex",
     "number": 8,
@@ -448,6 +873,31 @@
     "audio": "aac",
     "bytes": 10283188,
     "sha256": "83b672a32f90616ebe5e730deeaa2a2944ef8e0bc1adef2b4e83547733d6d63e"
+  },
+  {
+    "id": "gemini-08-hukuman-tiga-generasi-kem-14-korea-utara",
+    "agent": "Gemini",
+    "number": 8,
+    "kind": "final",
+    "title": "Hukuman 3 Generasi & Kisah Benar Lahir Di Kem 14 Korea Utara",
+    "filename": "08_hukuman_tiga_generasi_kem_14_korea_utara.mp4",
+    "added": 1798448995,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.1,
+    "source": [
+      595.9,
+      649.65
+    ],
+    "duration": 53.75,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 10162941,
+    "sha256": "0cea3b02ebb7adf4a2d934a5c012a216e09827bb80351918ec794e127589a593"
   },
   {
     "id": "codex-08-internet-dan-bekalan-clean",
@@ -475,6 +925,31 @@
     "sha256": "a187157db2e8525b856cd57c1e76b3202a478381a41c089840157fba635c5011"
   },
   {
+    "id": "gemini-08-hukuman-tiga-generasi-kem-14-korea-utara-clean",
+    "agent": "Gemini",
+    "number": 8,
+    "kind": "clean",
+    "title": "Hukuman 3 Generasi & Kisah Benar Lahir Di Kem 14 Korea Utara",
+    "filename": "08_hukuman_tiga_generasi_kem_14_korea_utara.mp4",
+    "added": 1798504467,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": [
+      595.9,
+      649.65
+    ],
+    "duration": 53.75,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 9242616,
+    "sha256": "7692f32f1345394c2020a0c2665a3b006958da4dc444ca60e150d50f9c190914"
+  },
+  {
     "id": "codex-09-aurora-mexico",
     "agent": "Codex",
     "number": 9,
@@ -498,6 +973,28 @@
     "audio": "aac",
     "bytes": 5598990,
     "sha256": "f97336c389336cd64d13c888e29075a8bbc6ef8b6c21f6a192217925009c2352"
+  },
+  {
+    "id": "gemini-09-jepun-sedang-memecut-ke-arah-kepupusan",
+    "agent": "Gemini",
+    "number": 9,
+    "kind": "final",
+    "title": "Jepun Memecut Ke Arah Kepupusan: 720K Lahir vs 1.6 Juta Mati",
+    "filename": "09_jepun_sedang_memecut_ke_arah_kepupusan.mp4",
+    "added": 1798449105,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.0,
+    "source": null,
+    "duration": 42.3,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 9378804,
+    "sha256": "721d05df3db88e2b3a99f2e6c4222d4c6c67c981a76cf5afc21f0cba8b7c320a"
   },
   {
     "id": "codex-09-aurora-mexico-clean",
@@ -525,6 +1022,28 @@
     "sha256": "67327e9f5e65b4c218edd41bc62dad29a6221944ebfc752e6deea002d74064ce"
   },
   {
+    "id": "gemini-09-jepun-sedang-memecut-ke-arah-kepupusan-clean",
+    "agent": "Gemini",
+    "number": 9,
+    "kind": "clean",
+    "title": "Jepun Memecut Ke Arah Kepupusan: 720K Lahir vs 1.6 Juta Mati",
+    "filename": "09_jepun_sedang_memecut_ke_arah_kepupusan.mp4",
+    "added": 1798504460,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.0,
+    "source": null,
+    "duration": 42.3,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 8780350,
+    "sha256": "087623e2891bdf9a03ce75242413c77080037bdc01a41c2d50f44be584286c91"
+  },
+  {
     "id": "codex-10-krisis-makanan",
     "agent": "Codex",
     "number": 10,
@@ -550,6 +1069,28 @@
     "sha256": "55d8b73c70c038d144ab353b620be33d3fd83b2a8145b2f5c43449d2db097349"
   },
   {
+    "id": "gemini-10-amaran-30-minit-ribut-solar-lumpuhkan-internet",
+    "agent": "Gemini",
+    "number": 10,
+    "kind": "final",
+    "title": "Hanya 30 Minit Amaran Sebelum Ribut Solar Lumpuhkan Internet Dunia",
+    "filename": "10_amaran_30_minit_ribut_solar_lumpuhkan_internet.mp4",
+    "added": 1798449142,
+    "captions": true,
+    "cover": true,
+    "lufs": -13.1,
+    "source": null,
+    "duration": 49.65,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 17183845,
+    "sha256": "ba808667bbbff1f76f65463a3c223e7150783e49ee58579f154ecf2f147ecb58"
+  },
+  {
     "id": "codex-10-krisis-makanan-clean",
     "agent": "Codex",
     "number": 10,
@@ -573,5 +1114,27 @@
     "audio": "aac",
     "bytes": 9976150,
     "sha256": "a3641cd785ff1de3f5c023d87548891869727a5c6077a10fa50a4c53b21ac4df"
+  },
+  {
+    "id": "gemini-10-amaran-30-minit-ribut-solar-lumpuhkan-internet-clean",
+    "agent": "Gemini",
+    "number": 10,
+    "kind": "clean",
+    "title": "Hanya 30 Minit Amaran Sebelum Ribut Solar Lumpuhkan Internet Dunia",
+    "filename": "10_amaran_30_minit_ribut_solar_lumpuhkan_internet.mp4",
+    "added": 1798504487,
+    "captions": true,
+    "cover": false,
+    "lufs": -13.1,
+    "source": null,
+    "duration": 49.65,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60.0,
+    "ratio": "320:569",
+    "video": "h264",
+    "audio": "aac",
+    "bytes": 16676391,
+    "sha256": "6d1f2643c4088664dc82a5b98a8edfa645ea3bb9abe92ad90223f9e473f16b79"
   }
 ]
