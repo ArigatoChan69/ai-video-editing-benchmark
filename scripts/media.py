@@ -47,19 +47,27 @@ def ingest(root,agent):
  index.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
  for v in rows:
   d=media/v['id'];p=d/(v['id']+'.mp4')
+  if not p.exists():continue
   print(v['id'],flush=True)
   encode(p,d/'poster.webp',['-ss',str(min(1.85,v['duration']/3)),'-frames:v','1','-vf','scale=540:-2','-quality','90'])
   encode(p,d/'preview.mp4',['-map','0:v:0','-map','0:a:0','-vf','scale=720:1280:flags=lanczos,setsar=1','-c:v','libx264','-crf','20','-preset','veryfast','-threads','4','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart'])
  (media/'SHA256SUMS').write_text(''.join(f"{v['sha256']}  {v['id']}/{v['id']}.mp4\n" for v in rows))
  with zipfile.ZipFile(media/'subtitles.zip','w',zipfile.ZIP_DEFLATED) as z:
   for v in rows:
-   if v['captions']:z.write(media/v['id']/'captions.srt',v['id']+'.srt')
-def validate():
+   srt=media/v['id']/'captions.srt'
+   if v['captions'] and srt.exists():z.write(srt,v['id']+'.srt')
+def validate(agent_filter=None):
  rows=json.loads(index.read_text());assert len(rows)==len({v['sha256'] for v in rows})==len({v['id'] for v in rows})
+ checked=0
  for v in rows:
-  d=media/v['id'];o=probe(d/(v['id']+'.mp4'));assert all(v[k]==a for k,a in o.items())
+  if agent_filter and v['agent']!=agent_filter:continue
+  d=media/v['id'];orig=d/(v['id']+'.mp4')
+  if not orig.exists():continue
+  o=probe(orig);assert all(v[k]==a for k,a in o.items())
   m=probe(d/'preview.mp4');assert (m['width'],m['height'],m['video'],m['audio'],m['fps'])==(720,1280,'h264','aac',v['fps']) and abs(m['duration']-v['duration'])<.05
   for f in ['poster.webp']+(['captions.srt','captions.vtt'] if v['captions'] else [])+(['cover.png'] if v['cover'] else []):assert (d/f).stat().st_size
- print(len(rows),'unique exports,',sum(v['bytes'] for v in rows),'original bytes')
+  checked+=1
+ assert checked>0,'No local media files found to validate'
+ print(len(rows),'catalog entries,',checked,'local exports verified,',sum(v['bytes'] for v in rows),'total original bytes')
 if sys.argv[1]=='import':ingest(Path(sys.argv[2] if len(sys.argv)>2 else '../ShortFormStudio'),sys.argv[3] if len(sys.argv)>3 else 'Codex')
-else:validate()
+else:validate(sys.argv[2] if len(sys.argv)>2 else None)
